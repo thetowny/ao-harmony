@@ -1,0 +1,27 @@
+{
+  "network-security-config": {
+    "base-config": {
+      "cleartextTrafficPermitted": true,
+      "trust-anchors": [
+        {
+          "certificates": "/etc/security/certificates"
+        }
+      ]
+    },
+    "domain-config": [
+      {
+        "cleartextTrafficPermitted": true,
+        "domains": [
+          {
+            "subdomains": true,
+            "name": "local"
+          },
+          {
+            "subdomains": true,
+            "name": "lan"
+          }
+        ]
+      }
+    ]
+  }
+}

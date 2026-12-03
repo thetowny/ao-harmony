@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN" style="background-color: #0b0f17; color-scheme: dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b0f17" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>AO Harmony</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background-color: #0b0f17;
+      }
+      body {
+        color: #f1f5f9;
+        font-family: -apple-system, BlinkMacSystemFont, "HarmonyOS Sans SC", "PingFang SC",
+          "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      }
+      #root {
+        min-height: 100vh;
+      }
+      .ao-boot {
+        display: flex;
+        min-height: 100vh;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        color: #8b9bb4;
+      }
+      .ao-boot-error {
+        padding: 24px;
+        text-align: center;
+        line-height: 1.6;
+        color: #f87171;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="ao-boot-status" class="ao-boot">AO Harmony 正在启动…</div>
+    </div>
+    <script>
+      // If the production ES module fails to load (e.g. an ArkWeb origin/CORS
+      // problem), surface a readable message instead of leaving a black screen.
+      window.addEventListener('error', function (event) {
+        var el = document.getElementById('ao-boot-status');
+        if (!el) return;
+        el.className = 'ao-boot ao-boot-error';
+        el.textContent =
+          'AO Harmony 启动失败：' + ((event && event.message) || '静态资源加载失败');
+      });
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

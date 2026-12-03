@@ -1,0 +1,27 @@
+# HarmonyOS NEXT / DevEco Studio / Hvigor build & dependency artifacts
+oh_modules/
+**/oh_modules/
+.hvigor/
+build/
+entry/build/
+.cxx/
+.idea/
+local.properties
+*.hap
+*.har
+*.hsp
+*.app
+*.log
+
+# Generated static web bundle synced by scripts/sync-web-to-harmony.mjs
+entry/src/main/resources/rawfile/web/
+
+# Local debugging signing material: private key stores, certificates, profiles,
+# and the DevEco-generated signing config containing their passwords.
+# NEVER commit these files.
+.sign/
+*.p12
+*.cer
+*.p7b
+*.csr
+sign-config.json5

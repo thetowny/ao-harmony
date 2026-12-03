@@ -1,0 +1,24 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "AO HarmonyOS NEXT 客户端主模块"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "AO Harmony 主入口"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "AO Harmony"
+    },
+    {
+      "name": "perm_camera_reason",
+      "value": "用于扫描 Agent Orchestrator 配对二维码"
+    },
+    {
+      "name": "perm_mic_reason",
+      "value": "用于在对话输入框中进行实时语音转文字输入"
+    }
+  ]
+}

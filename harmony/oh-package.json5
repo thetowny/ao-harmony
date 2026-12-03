@@ -1,0 +1,10 @@
+{
+  "modelVersion": "26.0.1",
+  "name": "ao-harmony",
+  "version": "1.0.0",
+  "description": "Agent Orchestrator (AO) HarmonyOS NEXT Stage model HAP shell",
+  "dependencies": {},
+  "devDependencies": {
+    "@ohos/hypium": "1.0.19"
+  }
+}

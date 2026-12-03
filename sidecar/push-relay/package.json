@@ -1,0 +1,16 @@
+{
+  "name": "ao-harmony-push-relay",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zero-intrusion PC local Huawei Push Kit v3 & Webhook push relay sidecar for AO HarmonyOS client",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node src/cli.mjs start",
+    "pair": "node src/cli.mjs pair",
+    "test-push": "node src/cli.mjs test-push",
+    "test": "node --test test/*.test.mjs"
+  }
+}

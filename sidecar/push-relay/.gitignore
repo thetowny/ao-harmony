@@ -1,0 +1,14 @@
+# 本地私有目录、配置、游标状态与敏感凭据（严禁入库）
+.local/
+config.local.json
+state.local.json
+*.local.json
+service-account*.json
+*.pem
+*.key
+*.p8
+
+# 日志与临时文件
+*.log
+.tmp-*
+node_modules/

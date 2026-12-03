@@ -1,0 +1,36 @@
+﻿# 依赖与构建产物
+node_modules/
+dist/
+build/
+.next/
+
+# HarmonyOS 签名材料、凭据与构建产物（仓库根与任意子树均生效，严禁入库）
+.sign/
+*.p12
+*.cer
+*.p7b
+*.csr
+*.jks
+*.keystore
+sign-config.json5
+*.hap
+*.har
+*.hsp
+*.app
+local.properties
+
+# 推送中继本地配置、状态与私钥凭据（严禁入库）
+.local/
+config.local.json
+state.local.json
+*.local.json
+service-account*.json
+*.pem
+*.key
+*.p8
+
+# 临时
+*.log
+.tmp-*
+.DS_Store
+Thumbs.db

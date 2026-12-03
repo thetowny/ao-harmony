@@ -1,0 +1,67 @@
+{
+  "orchestrator": {
+    "baseUrl": "http://192.168.1.100:3011",
+    "hostId": "",
+    "deviceId": "",
+    "deviceName": "ao-push-sidecar",
+    "token": ""
+  },
+  "huaweiPush": {
+    "enabled": true,
+    "serviceAccountPath": "./service-account.local.json",
+    "pushTokens": [
+      "<PASTE_HUAWEI_PUSH_TOKEN_FROM_AO_HARMONY_SETTINGS>"
+    ],
+    "category": "MARKETING",
+    "testMessage": true,
+    "ttl": 86400,
+    "jwtCacheTtlMs": 3000000,
+    "timeoutMs": 10000
+  },
+  "webhook": {
+    "enabled": false,
+    "provider": "auto",
+    "url": "",
+    "secret": "",
+    "openBridgeBaseUrl": "",
+    "timeoutMs": 8000
+  },
+  "filter": {
+    "notifyOnTurnComplete": false,
+    "events": [
+      "needs_input",
+      "ready_to_merge",
+      "review_changes_requested"
+    ]
+  },
+  "relay": {
+    "statePath": "./state.local.json",
+    "eventWhitelist": [
+      "needs_input",
+      "ready_to_merge",
+      "review_changes_requested"
+    ],
+    "graceMs": 3000,
+    "graceEventTypes": [
+      "needs_input"
+    ],
+    "sessionDebounceMs": 10000,
+    "sessionStateMaxEntries": 500,
+    "dedupMaxEntries": 1000,
+    "dedupTtlMs": 21600000,
+    "sseIdleTimeoutMs": 120000,
+    "reconcileOnStart": true,
+    "quietHours": {
+      "enabled": false,
+      "start": "23:00",
+      "end": "08:00",
+      "timeZone": "Asia/Shanghai",
+      "allowTypes": []
+    }
+  },
+  "tokenSync": {
+    "enabled": true,
+    "host": "0.0.0.0",
+    "port": 3019
+  }
+}

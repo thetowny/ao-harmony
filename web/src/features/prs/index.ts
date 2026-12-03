@@ -1,0 +1,1 @@
+export { PrsReviewsFeatureEntry } from './PrsReviewsFeatureEntry';

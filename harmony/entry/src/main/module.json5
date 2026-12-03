@@ -1,0 +1,117 @@
+{
+  "module": {
+    "name": "entry",
+    "type": "entry",
+    "description": "$string:module_desc",
+    "mainElement": "EntryAbility",
+    "deviceTypes": [
+      "phone",
+      "tablet",
+      "2in1"
+    ],
+    "deliveryWithInstall": true,
+    "installationFree": false,
+    "pages": "$profile:main_pages",
+    // Network Kit & ArkWeb read resources/base/profile/network_config.json to allow
+    // LAN cleartext HTTP (:3011) while trusting system CAs for custom HTTPS domains.
+    // Loopback primary listener (:3001) is hard-blocked in SecurityGuard.ets & Web layer.
+    "metadata": [
+      {
+        "name": "network_security_config",
+        "resource": "$profile:network_config"
+      }
+      // To enable Huawei Push Kit (M4), configure your own private bundleName in
+      // harmony/AppScope/app.json5, register it in AppGallery Connect (AGC), and
+      // add your literal numeric AGC client_id entry here (do not use $string:):
+      // ,
+      // {
+      //   "name": "client_id",
+      //   "value": "<YOUR_AGC_CLIENT_ID>"
+      // }
+    ],
+    "requestPermissions": [
+      {
+        "name": "ohos.permission.INTERNET"
+      },
+      {
+        "name": "ohos.permission.GET_NETWORK_INFO"
+      },
+      {
+        "name": "ohos.permission.VIBRATE"
+      },
+      {
+        "name": "ohos.permission.CAMERA",
+        "reason": "$string:perm_camera_reason",
+        "usedScene": {
+          "abilities": [
+            "EntryAbility"
+          ],
+          "when": "inuse"
+        }
+      },
+      {
+        "name": "ohos.permission.MICROPHONE",
+        "reason": "$string:perm_mic_reason",
+        "usedScene": {
+          "abilities": [
+            "EntryAbility"
+          ],
+          "when": "inuse"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "EntryAbility",
+        "srcEntry": "./ets/entryability/EntryAbility.ets",
+        "description": "$string:EntryAbility_desc",
+        "icon": "$media:icon",
+        "label": "$string:EntryAbility_label",
+        "startWindowIcon": "$media:startIcon",
+        "startWindowBackground": "$color:start_window_background",
+        "launchType": "singleton",
+        "exported": true,
+        "skills": [
+          {
+            "entities": [
+              "entity.system.home"
+            ],
+            "actions": [
+              "action.system.home"
+            ]
+          },
+          {
+            "entities": [
+              "entity.system.browsable"
+            ],
+            "actions": [
+              "ohos.want.action.viewData"
+            ],
+            "uris": [
+              {
+                "scheme": "ao"
+              },
+              {
+                "scheme": "aomobile"
+              }
+            ]
+          },
+          {
+            "actions": [
+              "action.ao.harmony.push.open",
+              ""
+            ],
+            "uris": [
+              {
+                "scheme": "ao"
+              },
+              {
+                "scheme": "aomobile"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
